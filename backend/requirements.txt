@@ -1,0 +1,149 @@
+fastapi
+uvicorn
+opencv-python
+deepface
+python-dotenv
+supabase
+mediapipe
+
+# 🔒 Version locks
+numpy==1.23.5
+tensorflow==2.10.1
+keras==2.10.0
+
+new update 
+numpy==1.24.4
+protobuf==3.20.3
+tensorflow==2.13.0
+mediapipe==0.10.9
+opencv-python==4.8.0.76
+deepface
+
+absl-py                      2.4.0
+annotated-doc                0.0.4
+annotated-types              0.7.0
+anyio                        4.12.1
+astunparse                   1.6.3
+attrs                        25.4.0
+beautifulsoup4               4.14.3
+blinker                      1.9.0
+cachetools                   6.2.6
+certifi                      2026.1.4
+cffi                         2.0.0
+charset-normalizer           3.4.4
+click                        8.3.1
+colorama                     0.4.6
+contourpy                    1.3.2
+cryptography                 46.0.4
+cycler                       0.12.1
+deepface                     0.0.98
+deprecation                  2.1.0
+exceptiongroup               1.3.1
+fastapi                      0.128.2
+filelock                     3.20.3
+fire                         0.7.1
+Flask                        3.1.2
+flask-cors                   6.0.2
+flatbuffers                  25.12.19
+fonttools                    4.61.1
+fsspec                       2026.1.0
+gast                         0.4.0
+gdown                        5.2.1
+google-auth                  2.48.0
+google-auth-oauthlib         0.4.6
+google-pasta                 0.2.0
+grpcio                       1.76.0
+gunicorn                     25.0.1
+h11                          0.16.0
+h2                           4.3.0
+h5py                         3.15.1
+hpack                        4.1.0
+httpcore                     1.0.9
+httpx                        0.28.1
+hyperframe                   6.1.0
+idna                         3.11
+itsdangerous                 2.2.0
+Jinja2                       3.1.6
+joblib                       1.5.3
+keras                        2.10.0
+Keras-Preprocessing          1.1.2
+kiwisolver                   1.4.9
+libclang                     18.1.1
+lightdsa                     0.0.3
+lightecc                     0.0.4
+lightphe                     0.0.20
+lz4                          4.4.5
+Markdown                     3.10.1
+markdown-it-py               4.0.0
+MarkupSafe                   3.0.3
+matplotlib                   3.10.8
+mdurl                        0.1.2
+mediapipe                    0.10.9
+mmh3                         5.2.0
+mpmath                       1.3.0
+mtcnn                        1.0.0
+multidict                    6.7.1
+numpy                        1.23.5
+oauthlib                     3.3.1
+opencv-contrib-python        4.11.0.86
+opencv-python                4.11.0.86
+opt_einsum                   3.4.0
+packaging                    26.0
+pandas                       2.3.3
+pillow                       12.1.0
+pip                          26.0.1
+postgrest                    2.27.3
+propcache                    0.4.1
+protobuf                     3.20.3
+pyasn1                       0.6.2
+pyasn1_modules               0.4.2
+pycparser                    3.0
+pydantic                     2.12.5
+pydantic_core                2.41.5
+Pygments                     2.19.2
+pyiceberg                    0.10.0
+PyJWT                        2.11.0
+pyparsing                    3.3.2
+pyroaring                    1.0.3
+PySocks                      1.7.1
+python-dateutil              2.9.0.post0
+python-dotenv                1.2.1
+pytz                         2025.2
+realtime                     2.27.3
+requests                     2.32.5
+requests-oauthlib            2.0.0
+retina-face                  0.0.17
+rich                         14.3.2
+rsa                          4.9.1
+setuptools                   63.2.0
+six                          1.17.0
+sortedcontainers             2.4.0
+sounddevice                  0.5.5
+soupsieve                    2.8.3
+starlette                    0.50.0
+storage3                     2.27.3
+StrEnum                      0.4.15
+strictyaml                   1.7.3
+supabase                     2.27.3
+supabase-auth                2.27.3
+supabase-functions           2.27.3
+sympy                        1.14.0
+tenacity                     9.1.3
+tensorboard                  2.10.1
+tensorboard-data-server      0.6.1
+tensorboard-plugin-wit       1.8.1
+tensorflow                   2.10.1
+tensorflow-estimator         2.10.0
+tensorflow-io-gcs-filesystem 0.31.0
+termcolor                    3.3.0
+tqdm                         4.67.3
+typing_extensions            4.15.0
+typing-inspection            0.4.2
+tzdata                       2025.3
+urllib3                      2.6.3
+uvicorn                      0.40.0
+websockets                   15.0.1
+Werkzeug                     3.1.5
+wheel                        0.46.3
+wrapt                        2.1.1
+yarl                         1.22.0

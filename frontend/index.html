@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EyesOnUs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>EyesOnUs Monitoring</h2>
+
+    <button onclick="setMode('onscreen')">On-Screen Detection</button>
+    <button onclick="setMode('offscreen')">Off-Screen Detection</button>
+    <button onclick="setMode('security')">Security Detection</button>
+
+    <button onclick="stop()">Stop</button>
+
+    <p id="status">Mode: none</p>
+
+    <img id="camera">
+
+    <script src="script.js"></script>
+</body>
+</html>
