@@ -678,3 +678,280 @@ body {
   border-color: #ef4444;
   color: #fecaca;
 }
+/* ================= BASE ================= */
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ================= APP LAYOUT ================= */
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.dashboard-grid {
+  display: flex;
+  gap: 30px;
+}
+
+.dash-card {
+  width: 280px;
+  padding: 20px;
+  background: #0f172a;
+  border-radius: 14px;
+  text-align: center;
+}
+
+/* ================= PANELS ================= */
+
+.left-panel {
+  width: 35%;
+  padding: 24px;
+  border-right: 1px solid #1e293b;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.right-panel {
+  width: 65%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================= UI ELEMENTS ================= */
+
+.card {
+  background: #0f172a;
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+.status {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.primary {
+  background: #0ea5e9;
+  color: white;
+}
+
+/* ✅ CORRECT DISABLED INDICATION */
+.btn:disabled {
+  background: #334155;
+  cursor: not-allowed;
+}
+.btn.blocked {
+  cursor: not-allowed !important;
+  opacity: 0.45;
+}
+
+.stop {
+  background: #dc2626;
+  color: white;
+}
+/* 🔒 BLOCKED AREA — SHOW NOT ALLOWED CURSOR */
+.blocked-area {
+  cursor: not-allowed;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.blocked-area * {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.secondary {
+  background: #334155;
+  color: white;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+/* ================= CAMERA ================= */
+
+.camera {
+  width: 720px;
+  border-radius: 16px;
+  border: 3px solid #0ea5e9;
+}
+/* ================= TASK SUCCESS CARD ================= */
+
+.task-success-card {
+  width: 520px;
+  margin-top: 16px;
+  padding: 18px;
+  background: #020617;
+  border: 2px solid #22c55e;
+  border-radius: 16px;
+  text-align: center;
+  animation: fadeUp 0.4s ease;
+}
+
+.task-success-card h4 {
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.task-success-card h2 {
+  color: #22c55e;
+  margin-bottom: 8px;
+}
+
+.task-success-card p {
+  font-size: 14px;
+  color: #e5e7eb;
+}
+
+.task-success-card .keepup {
+  margin-top: 6px;
+  color: #a7f3d0;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ================= DASHBOARD EXTRAS ================= */
+
+.dash-value {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 12px 0;
+  color: #38bdf8;
+}
+
+.dash-desc {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.dash-card {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dash-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(14,165,233,0.25);
+}
+/* ================= STREAK CALENDAR (FINAL FIX) ================= */
+
+.calendar-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+  min-height: 300px;
+}
+
+.calendar-day {
+  background: #0f172a;
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+  font-weight: bold;
+  color: #e5e7eb;
+}
+
+.calendar-day span {
+  display: block;
+  margin-top: 6px;
+}
+
+.streak-day {
+  background: #7c2d12;
+  box-shadow: 0 0 12px rgba(255, 140, 0, 0.6);
+}
+.calendar-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 10px;
+}
+
+.calendar-nav {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+.calendar-header.single-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.calendar-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.nav-btn {
+  min-width: 48px;
+}
+
+.calendar-header h3 {
+  margin: 0;
+  font-weight: 600;
+  color: #fff;
+}
+

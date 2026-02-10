@@ -20,8 +20,11 @@
       <div class="user-role">Active Session</div>
     </div>
   </div>
-
-  <button class="logout-btn" onclick="logout()">Logout</button>
+  
+<div class="actions">
+      <button class="logout-btn" onclick="logout()">logout</button>
+     
+    </div>
 </header>
 
 <div class="app dashboard">
@@ -111,16 +114,6 @@
 
 <!-- 🔥 THIS WAS MISSING -->
 <script src="script.js"></script>
-<script>
-  // example: load username from storage
-  const name = localStorage.getItem("username") || "User";
-  document.getElementById("username").innerText = name;
 
-  function logout() {
-    // clear auth data
-    localStorage.clear();
-    window.location.href = "login.html";
-  }
-</script>
 </body>
 </html>

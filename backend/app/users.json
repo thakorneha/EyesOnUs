@@ -223,9 +223,22 @@
         },
         {
           "start_datetime": "2026-02-10T08:24:50.017195",
-          "end_datetime": "2026-02-10T08:25:21.696848",
-          "total_session_time": 31,
-          "total_focus_time": 31,
+          "end_datetime": "2026-02-10T08:47:08.493938",
+          "total_session_time": 1338,
+          "total_focus_time": 1338,
+          "total_distracted_time": 0.38559508323669434,
+          "distraction_active": false,
+          "distraction_started_at": null,
+          "streak_completed": true,
+          "distraction_count": 1,
+          "task_completed": false,
+          "credit_score": 90
+        },
+        {
+          "start_datetime": "2026-02-10T08:47:25.749691",
+          "end_datetime": "2026-02-10T08:48:01.236475",
+          "total_session_time": 35,
+          "total_focus_time": 35,
           "total_distracted_time": 0,
           "distraction_active": false,
           "distraction_started_at": null,
@@ -233,6 +246,84 @@
           "distraction_count": 0,
           "task_completed": false,
           "credit_score": 100
+        },
+        {
+          "start_datetime": "2026-02-10T11:43:41.700806",
+          "end_datetime": "2026-02-10T11:43:54.296485",
+          "total_session_time": 12,
+          "total_focus_time": 12,
+          "total_distracted_time": 0,
+          "distraction_active": false,
+          "distraction_started_at": null,
+          "streak_completed": true,
+          "distraction_count": 0,
+          "task_completed": false,
+          "credit_score": 100
+        },
+        {
+          "start_datetime": "2026-02-10T11:59:30.084436",
+          "end_datetime": "2026-02-10T12:01:56.728228",
+          "total_session_time": 146,
+          "total_focus_time": 146,
+          "total_distracted_time": 0.014513015747070312,
+          "distraction_active": false,
+          "distraction_started_at": null,
+          "streak_completed": true,
+          "distraction_count": 1,
+          "task_completed": false,
+          "credit_score": 90
+        },
+        {
+          "start_datetime": "2026-02-10T12:18:33.822003",
+          "end_datetime": "2026-02-10T12:21:34.434599",
+          "total_session_time": 180,
+          "total_focus_time": 180,
+          "total_distracted_time": 0.007683992385864258,
+          "distraction_active": false,
+          "distraction_started_at": null,
+          "streak_completed": true,
+          "distraction_count": 2,
+          "task_completed": false,
+          "credit_score": 80
+        },
+        {
+          "start_datetime": "2026-02-10T12:26:24.313575",
+          "end_datetime": "2026-02-10T12:32:39.476236",
+          "total_session_time": 375,
+          "total_focus_time": 375,
+          "total_distracted_time": 0.32021594047546387,
+          "distraction_active": false,
+          "distraction_started_at": null,
+          "streak_completed": true,
+          "distraction_count": 2,
+          "task_completed": false,
+          "credit_score": 80
+        },
+        {
+          "start_datetime": "2026-02-10T12:33:34.067773",
+          "end_datetime": "2026-02-10T12:38:06.594612",
+          "total_session_time": 272,
+          "total_focus_time": 272,
+          "total_distracted_time": 0,
+          "distraction_active": false,
+          "distraction_started_at": null,
+          "streak_completed": true,
+          "distraction_count": 0,
+          "task_completed": false,
+          "credit_score": 100
+        },
+        {
+          "start_datetime": "2026-02-10T14:25:00.188809",
+          "end_datetime": "2026-02-10T14:27:36.574055",
+          "total_session_time": 156,
+          "total_focus_time": 156,
+          "total_distracted_time": 0.010184049606323242,
+          "distraction_active": false,
+          "distraction_started_at": null,
+          "streak_completed": true,
+          "distraction_count": 2,
+          "task_completed": false,
+          "credit_score": 80
         }
       ],
       "streak": {
@@ -254,6 +345,20 @@
       "sessions": [],
       "streak": {
         "current": 0,
+        "last_streak_date": null,
+        "streak_days": []
+      },
+      "badges": []
+    },
+    {
+      "id": 3,
+      "name": "aasu",
+      "email": "aasu@gmail.com",
+      "password": "scrypt:32768:8:1$PHCEZL7xmjUSvIDO$fcac89c654c914e8014c0131b8d48ba4d142dd412d53cb466c48fda04d63b98948be032beed6fbc78b04a6dea6ebe5934daa7b07dda59756541c90d55c46d8de",
+      "sessions": [],
+      "streak": {
+        "current": 0,
+        "total": 0,
         "last_streak_date": null,
         "streak_days": []
       },
