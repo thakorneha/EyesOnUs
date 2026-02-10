@@ -1,0 +1,348 @@
+from flask import Flask, jsonify, Response, request
+from backend.app.camera_stream import generate_frames, set_mode, stop_camera
+import json
+import os
+from datetime import datetime
+from werkzeug.security import generate_password_hash, check_password_hash
+
+app = Flask(
+    __name__,
+    static_folder="../../frontend",
+    static_url_path=""
+)
+
+USERS_FILE = os.path.join(os.path.dirname(__file__), "users.json")
+
+# ==========================
+# HELPERS
+# ==========================
+
+def read_users():
+    if not os.path.exists(USERS_FILE):
+        return {"users": []}
+    with open(USERS_FILE, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def write_users(data):
+    with open(USERS_FILE, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+
+def get_user_by_id(user_id):
+    users_data = read_users()
+    for user in users_data.get("users", []):
+        if user["id"] == user_id:
+            return user, users_data
+    return None, users_data
+
+
+# ==========================
+# FRONTEND
+# ==========================
+
+@app.route("/")
+def index():
+    return app.send_static_file("index.html")
+
+
+# ==========================
+# CAMERA / SESSION
+# ==========================
+
+@app.route("/set_mode", methods=["POST"])
+def set_mode_api():
+    data = request.json or {}
+    mode = data.get("mode")
+    user_id = data.get("user_id")
+
+    if user_id is None:
+        return jsonify({"error": "user_id required"}), 400
+
+    user, users_data = get_user_by_id(user_id)
+    if not user:
+        return jsonify({"error": "Invalid user"}), 404
+
+    stop_camera()
+    set_mode(mode)
+
+    if mode == "onscreen":
+        sessions = user.setdefault("sessions", [])
+
+        if not sessions or sessions[-1].get("end_datetime") is not None:
+            today_str = datetime.now().date().isoformat()
+            streak_days = user.get("streak", {}).get("streak_days", [])
+
+            sessions.append({
+                "start_datetime": datetime.now().isoformat(),
+                "end_datetime": None,
+                "total_session_time": None,
+                "total_focus_time": 0,
+                "total_distracted_time": 0,
+                "distraction_active": False,
+                "distraction_started_at": None,
+                "streak_completed": today_str in streak_days,
+                "distraction_count": 0,
+                "task_completed": False,
+                "credit_score": 100
+            })
+
+        write_users(users_data)
+
+    return jsonify({"mode": mode})
+
+
+@app.route("/stop", methods=["POST"])
+def stop():
+    data = request.json or {}
+    user_id = data.get("user_id")
+
+    if user_id is None:
+        return jsonify({"error": "user_id required"}), 400
+
+    user, users_data = get_user_by_id(user_id)
+    if not user or not user.get("sessions"):
+        return jsonify({"ok": False})
+
+    stop_camera()
+    session = user["sessions"][-1]
+
+    if session.get("distraction_active"):
+        now = datetime.now().timestamp()
+        session["total_distracted_time"] += now - session["distraction_started_at"]
+        session["distraction_active"] = False
+        session["distraction_started_at"] = None
+
+    session["end_datetime"] = datetime.now().isoformat()
+    start = datetime.fromisoformat(session["start_datetime"])
+    end = datetime.fromisoformat(session["end_datetime"])
+
+    session["total_session_time"] = int((end - start).total_seconds())
+    session["total_focus_time"] = max(
+        0,
+        session["total_session_time"] - int(session["total_distracted_time"])
+    )
+
+    d = session.get("distraction_count", 0)
+    session["credit_score"] = max(0, 100 - d * 10)
+
+    write_users(users_data)
+    return jsonify({"status": "stopped"})
+
+@app.route("/video_feed")
+def video_feed():
+    return Response(
+        generate_frames(),
+        mimetype="multipart/x-mixed-replace; boundary=frame"
+    )
+
+@app.route("/siren_status")
+def siren_status():
+    return jsonify({"siren_played": siren_played})
+
+@app.route("/reset_siren", methods=["POST"])
+def reset_siren():
+    global siren_played
+    siren_played = False
+    return jsonify({"ok": True})
+
+
+@app.route("/api/session/focus", methods=["POST"])
+def update_focus():
+    data = request.json or {}
+    user_id = data.get("user_id")
+    is_focused = data.get("focused")
+
+    if user_id is None:
+        return jsonify({"error": "user_id required"}), 400
+
+    user, users_data = get_user_by_id(user_id)
+    if not user or not user.get("sessions"):
+        return jsonify({"ok": False})
+
+    session = user["sessions"][-1]
+    now = datetime.now().timestamp()
+
+    if not is_focused and not session["distraction_active"]:
+        session["distraction_active"] = True
+        session["distraction_started_at"] = now
+        session["distraction_count"] += 1
+        session["credit_score"] = max(0, 100 - session["distraction_count"] * 10)
+
+    elif is_focused and session["distraction_active"]:
+        session["total_distracted_time"] += now - session["distraction_started_at"]
+        session["distraction_active"] = False
+        session["distraction_started_at"] = None
+
+    write_users(users_data)
+    return jsonify({"ok": True})
+
+
+# ==========================
+# DASHBOARD
+# ==========================
+
+@app.route("/api/dashboard")
+def dashboard():
+    user_id = request.args.get("user_id", type=int)
+    if user_id is None:
+        return jsonify({"error": "user_id required"}), 400
+
+    user, _ = get_user_by_id(user_id)
+    if not user:
+        return jsonify({
+            "performance": 0,
+            "credit_score": 0,
+            "total_focus": 0,
+            "streak": 0
+        })
+
+    sessions = user.get("sessions", [])
+
+    performance = len(sessions)
+    credit_scores = [s.get("credit_score", 100) for s in sessions]
+    avg_credit = round(sum(credit_scores) / len(credit_scores), 2) if credit_scores else 0
+    total_focus = sum(s.get("total_focus_time", 0) for s in sessions)
+    streak = user.get("streak", {}).get("current", 0)
+
+    return jsonify({
+        "performance": performance,
+        "credit_score": avg_credit,
+        "total_focus": int(total_focus),
+        "streak": streak
+    })
+
+@app.route("/api/streak", methods=["GET"])
+def get_streak():
+    user_id = request.args.get("user_id", type=int)
+
+    if user_id is None:
+        return jsonify({
+            "current": 0,
+            "streak_days": []
+        }), 400
+
+    users_data = read_users()
+
+    for user in users_data.get("users", []):
+        if user["id"] == user_id:
+            streak = user.get("streak", {})
+            return jsonify({
+                "current": streak.get("current", 0),
+                "streak_days": streak.get("streak_days", [])
+            })
+
+    return jsonify({
+        "current": 0,
+        "streak_days": []
+    })
+
+
+@app.route("/api/streak/complete", methods=["POST"])
+def complete_streak():
+    data = request.json or {}
+    user_id = data.get("user_id")
+
+    if user_id is None:
+        return jsonify({"ok": False, "error": "user_id required"}), 400
+
+    users_data = read_users()
+
+    # 🔍 find user by id
+    user = None
+    for u in users_data.get("users", []):
+        if u["id"] == user_id:
+            user = u
+            break
+
+    if not user:
+        return jsonify({"ok": False, "error": "user not found"}), 404
+
+    streak = user["streak"]
+
+    today_date = datetime.now().date()
+    today_str = today_date.isoformat()
+
+    # 1️⃣ Record streak day (only once per day)
+    if today_str not in streak["streak_days"]:
+        streak["streak_days"].append(today_str)
+        streak["current"] += 1
+        streak["last_streak_date"] = today_str
+
+    # 2️⃣ Mark ALL sessions of TODAY as streak_completed
+    for session in user.get("sessions", []):
+        start_dt = session.get("start_datetime")
+        if not start_dt:
+            continue
+
+        try:
+            session_date = datetime.fromisoformat(start_dt).date()
+        except Exception:
+            continue
+
+        if session_date == today_date:
+            session["streak_completed"] = True
+
+    write_users(users_data)
+    return jsonify({"ok": True})
+
+
+@app.route("/api/sessions")
+def get_sessions():
+    user_id = request.args.get("user_id", type=int)
+    if user_id is None:
+        return jsonify([])
+
+    user, _ = get_user_by_id(user_id)
+    return jsonify(user.get("sessions", [])[::-1]) if user else jsonify([])
+
+
+# ==========================
+# AUTH
+# ==========================
+
+@app.route("/api/signup", methods=["POST"])
+def signup():
+    data = request.json
+    users_data = read_users()
+
+    for u in users_data["users"]:
+        if u["email"] == data["email"]:
+            return jsonify({"error": "User already exists"}), 400
+
+    users_data["users"].append({
+        "id": len(users_data["users"]) + 1,
+        "name": data["name"],
+        "email": data["email"],
+        "password": generate_password_hash(data["password"]),
+        "sessions": [],
+        "streak": {
+            "current": 0,
+            "last_streak_date": None,
+            "streak_days": []
+        },
+        "badges": []
+    })
+
+    write_users(users_data)
+    return jsonify({"message": "Signup successful"})
+
+
+@app.route("/api/login", methods=["POST"])
+def login():
+    data = request.json
+    users_data = read_users()
+
+    for user in users_data["users"]:
+        if user["email"] == data["email"] and check_password_hash(user["password"], data["password"]):
+            return jsonify({
+                "user": {
+                    "id": user["id"],
+                    "name": user["name"],
+                    "email": user["email"]
+                }
+            })
+
+    return jsonify({"error": "Invalid email or password"}), 401
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=8000, debug=True)

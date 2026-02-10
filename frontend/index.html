@@ -1,22 +1,126 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>EyesOnUs</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <title>EyesOnUs – Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="auth/auth.js"></script>
+  <script>
+    requireAuth();
+  </script>
 </head>
 <body>
-    <h2>EyesOnUs Monitoring</h2>
+<header class="dashboard-header">
+  <div class="user-info">
+    <div class="user-avatar">
+      <span>U</span>
+    </div>
+    <div class="user-text">
+      <div class="user-name" id="username">User Name</div>
+      <div class="user-role">Active Session</div>
+    </div>
+  </div>
 
-    <button onclick="setMode('onscreen')">On-Screen Detection</button>
-    <button onclick="setMode('offscreen')">Off-Screen Detection</button>
-    <button onclick="setMode('security')">Security Detection</button>
+  <button class="logout-btn" onclick="logout()">Logout</button>
+</header>
 
-    <button onclick="stop()">Stop</button>
+<div class="app dashboard">
 
-    <p id="status">Mode: none</p>
+  <h1>👁️ EyesOnUs Dashboard</h1>
+  <p class="status info">
+    Track your focus, performance, and study consistency
+  </p>
 
-    <img id="camera">
+  <div class="dashboard-grid">
 
-    <script src="script.js"></script>
+    <!-- PERFORMANCE -->
+    <div class="dash-card" onclick="location.href='streak.html'">
+      <h3>📊 Performance</h3>
+      <p id="performanceValue" class="dash-value">0</p>
+      <p class="dash-desc">Overall session performance</p>
+    </div>
+
+    <!-- CREDIT SCORE -->
+    <div class="dash-card" onclick="location.href='streak.html'">
+      <h3>💳 Credit Score</h3>
+      <p id="creditValue" class="dash-value">0%</p>
+      <p class="dash-desc">Distraction-free efficiency</p>
+    </div>
+
+    <!-- TOTAL FOCUS -->
+    <div class="dash-card" onclick="location.href='streak.html'">
+      <h3>🎯 Total Focus</h3>
+      <p id="focusValue" class="dash-value">0h 0m</p>
+
+      <p class="dash-desc">Accumulated focus time</p>
+    </div>
+
+    <!-- STREAK -->
+    <div class="dash-card" onclick="location.href='streak.html'">
+      <h3>🔥 Streak</h3>
+      <p id="streakValue" class="dash-value">0 Days</p>
+      <p class="dash-desc">Continuous daily focus</p>
+    </div>
+
+  </div>
+
+  <h2>🚀 Choose Your Mode of Detection</h2>
+
+  <div style="margin-top: 30px;">
+    <div class="dashboard-grid">
+
+      <div class="dash-card">
+        <h2>📘 Study Focus</h2>
+        <p>On-screen focus, streaks & task timer</p>
+        <button class="btn primary" onclick="location.href='study.html'">
+          Enter Study Mode
+        </button>
+      </div>
+
+      <div class="dash-card">
+        <h2>🛡️ Monitor</h2>
+        <p>Off-screen & security detection</p>
+        <button class="btn primary" onclick="location.href='monitor.html'">
+          Enter Monitor Mode
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- LIVE DASHBOARD DATA (NO STREAK HERE) -->
+<script>
+  function formatFocus(seconds) {
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    return `${h}h ${m}m`;
+  }
+
+  fetch("/api/dashboard")
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("performanceValue").innerText = data.performance;
+      document.getElementById("creditValue").innerText = data.credit_score + "%";
+      document.getElementById("focusValue").innerText = formatFocus(data.total_focus);
+    })
+    .catch(err => {
+      console.error("Failed to load dashboard data", err);
+    });
+</script>
+
+<!-- 🔥 THIS WAS MISSING -->
+<script src="script.js"></script>
+<script>
+  // example: load username from storage
+  const name = localStorage.getItem("username") || "User";
+  document.getElementById("username").innerText = name;
+
+  function logout() {
+    // clear auth data
+    localStorage.clear();
+    window.location.href = "login.html";
+  }
+</script>
 </body>
 </html>

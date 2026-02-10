@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Study Focus</title>
+  <link rel="stylesheet" href="style.css">
+    <script src="auth/auth.js"></script>
+  <script>
+    requireAuth();
+  </script>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- LEFT PANEL -->
+  <div class="panel left-panel">
+
+    <h2>📘 Study Focus</h2>
+
+    <!-- ON-SCREEN DETECTION -->
+    <div class="card">
+      <button
+        id="onscreenBtn"
+        class="btn primary"
+        onclick="setMode('onscreen')">
+        Start On-Screen Study
+      </button>
+
+      <p class="status info">
+        👉 Click this button to start the camera and activate on-screen detection.
+      </p>
+
+      <p class="status info">
+        ℹ️ Once started, all other start or mode options are locked until you press <b>STOP</b>.
+      </p>
+
+      <p id="status" class="status info">
+        Camera Will Start After Clicking Button
+      </p>
+    </div>
+
+    <!-- DAILY STREAK -->
+    <div class="card">
+      <h3>🔥 Daily Focus Streak</h3>
+
+      <p class="status info">
+        👉 Start a mandatory <b>1 hour</b> continuous focus session.
+      </p>
+
+      <p class="status info">
+        ⚠️ Any distraction or siren will reset the timer.
+      </p>
+
+      <p class="status info">
+        🚫 Disabled until the camera is active or while a task is running.
+      </p>
+
+      <p id="streakTimer">01:00:00</p>
+
+      <button
+        id="startStreakBtn"
+        class="btn primary"
+        onclick="startStreak()">
+        Start Daily Streak
+      </button>
+    </div>
+
+    <!-- TASK TIMER -->
+    <div class="card">
+      <h3>🎯 Task Timer</h3>
+
+      <p class="status info">
+        👉 Select a duration and start a short focus task.
+      </p>
+
+      <p class="status info">
+        ℹ️ Tasks earn points but do not affect your daily streak.
+      </p>
+
+      <p class="status info">
+        🚫 Disabled while a daily streak is running.
+      </p>
+
+      <select id="taskTime">
+        <option value="6">6 sec</option>
+        <option value="60">1 Minutes</option>
+        <option value="300">5 Minutes</option>
+        <option value="900">15 Minutes</option>
+        <option value="900">15 Minutes</option>
+        <option value="1500">25 Minutes</option>
+        <option value="2700">45 Minutes</option>
+      </select>
+
+      <p id="taskTimer">00:00</p>
+
+      <button
+        id="startTaskBtn"
+        class="btn primary"
+        onclick="startTask()">
+        Start Task
+      </button>
+    </div>
+
+    <button class="btn secondary" onclick="location.href='index.html'">
+      ← Back to Dashboard
+    </button>
+
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="panel right-panel">
+
+    <img id="camera" class="camera hidden">
+
+    <!-- ✅ TASK SUCCESS CARD -->
+    <div id="taskSuccessCard" class="task-success-card hidden">
+      <h4>Task / Session Note</h4>
+      <h2>🎉 Congratulations</h2>
+      <p>
+        Successfully completed set goal timer.<br>
+        Focus session completed without distraction.
+      </p>
+      <p class="keepup">Keep it up 👁️</p>
+
+      <button class="btn primary" onclick="closeTaskSuccess()">
+        Continue Study
+      </button>
+    </div>
+
+    <h2>
+      ⏹️ Click <b>STOP</b> to end detection and unlock all options.
+    </h2>
+
+    <button
+      id="stopBtn"
+      class="btn stop hidden"
+      onclick="stopDetection()">
+      STOP
+    </button>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

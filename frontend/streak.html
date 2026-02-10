@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🔥 Focus Streak</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Auth Guard -->
+  <script src="auth/auth.js"></script>
+  <script>
+    requireAuth();
+  </script>
+</head>
+<body>
+
+<div class="app streak-layout">
+
+  <!-- ================= LEFT : CALENDAR ================= -->
+  <div class="panel left-panel">
+
+    <h1>🔥 Your Focus Streak</h1>
+
+    <p class="status info">
+      Days you successfully completed a full 1-hour focus session
+    </p>
+
+    <div class="card">
+      <div class="calendar-header single-row">
+        <button class="btn secondary nav-btn" id="prevMonth">←</button>
+        <h3 id="monthLabel" class="calendar-title"></h3>
+        <button class="btn secondary nav-btn" id="nextMonth">→</button>
+      </div>
+
+      <div class="calendar-container">
+        <div id="calendar" class="calendar-grid"></div>
+      </div>
+    </div>
+
+    <p id="streakInfo" class="status success"></p>
+
+    <button class="btn secondary" onclick="location.href='index.html'">
+      ← Back to Dashboard
+    </button>
+
+  </div>
+
+  <!-- ================= RIGHT MAIN ================= -->
+  <div class="panel right-main">
+
+    <!-- RIGHT-LEFT : CARDS -->
+    <div class="right-cards">
+
+      <div class="stat-card">
+        <h3>📊 Performance</h3>
+        <p class="stat-value" id="statPerformance">--</p>
+        <span>Overall session performance</span>
+      </div>
+
+      <div class="stat-card">
+        <h3>💳 Credit Score</h3>
+        <p class="stat-value" id="statCredit">--%</p>
+        <span>Distraction-free efficiency</span>
+      </div>
+
+      <div class="stat-card">
+        <h3>⏱ Total Focus</h3>
+        <p class="stat-value" id="statFocus">--</p>
+        <span>Accumulated focus time</span>
+      </div>
+
+      <div class="stat-card">
+        <h3>🔥 Streak</h3>
+        <p class="stat-value" id="statStreak">-- Days</p>
+        <span>Continuous daily focus</span>
+      </div>
+
+    </div>
+
+    <!-- RIGHT-RIGHT : HISTORY -->
+    <div class="right-history">
+
+      <h2>📜 Study History</h2>
+      <p class="status info">Your recent focus sessions</p>
+
+      <div class="history-card">
+        <div id="historyList" class="history-list"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Calendar -->
+<script src="streak.js"></script>
+
+<!-- History (unchanged) -->
+<script>
+  function formatTime(seconds = 0) {
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return `${m}m ${s}s`;
+  }
+
+  function formatClock(iso) {
+    if (!iso) return "--";
+    return new Date(iso).toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
+
+  function formatDate(iso) {
+    const d = new Date(iso);
+    const day = d.toLocaleDateString(undefined, { weekday: "short" });
+    const date = d.toLocaleDateString();
+    return `${day}, ${date}`;
+  }
+
+  fetch("/api/sessions")
+    .then(res => res.json())
+    .then(sessions => {
+      const list = document.getElementById("historyList");
+      if (!list) return;
+
+      list.innerHTML = "";
+
+      if (!sessions.length) {
+        list.innerHTML = "<p class='status info'>No sessions yet</p>";
+        return;
+      }
+
+      sessions.forEach(s => {
+        const card = document.createElement("div");
+        card.className = "session-card";
+
+        const streakBadge = s.streak_completed
+          ? `<span class="streak-badge">🔥 Streak Day</span>`
+          : "";
+
+        card.innerHTML = `
+          <div class="session-date">
+            ${formatDate(s.start_datetime)}
+            ${streakBadge}
+          </div>
+          <div class="session-row"><span>Start</span><span>${formatClock(s.start_datetime)}</span></div>
+          <div class="session-row"><span>Session</span><span>${formatTime(s.total_session_time)}</span></div>
+          <div class="session-row"><span>Focus</span><span class="focus">${formatTime(s.total_focus_time)}</span></div>
+          <div class="session-row"><span>Distractions</span><span class="warn">${s.distraction_count}</span></div>
+          <div class="session-row"><span>Credit</span><span class="credit">${s.credit_score}%</span></div>
+        `;
+
+        list.appendChild(card);
+      });
+    });
+</script>
+
+<!-- Live dashboard stats -->
+<script>
+function updateMiddleCards() {
+  fetch("/api/dashboard")
+    .then(res => res.json())
+    .then(data => {
+      // Performance
+      const perf = document.getElementById("statPerformance");
+      if (perf) perf.innerText = data.performance ?? 0;
+
+      // Credit Score
+      const credit = document.getElementById("statCredit");
+      if (credit) credit.innerText = (data.credit_score ?? 0) + "%";
+
+      // Total Focus
+      const focus = document.getElementById("statFocus");
+      if (focus) {
+        const m = Math.floor((data.total_focus ?? 0) / 60);
+        const s = (data.total_focus ?? 0) % 60;
+        focus.innerText = `${m}m ${s}s`;
+      }
+
+      // Streak
+      const streak = document.getElementById("statStreak");
+      if (streak) streak.innerText = `${data.streak ?? 0} Days`;
+    })
+    .catch(err => {
+      console.warn("Live card update failed", err);
+    });
+}
+
+/* 🔥 Initial load */
+updateMiddleCards();
+
+/* 🔁 Live refresh every 5 seconds (same feel as dashboard) */
+setInterval(updateMiddleCards, 5000);
+</script>
+
+
+</body>
+</html>

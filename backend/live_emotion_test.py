@@ -20,6 +20,7 @@ hands = mp_hands.Hands(
     min_detection_confidence=0.6,
     min_tracking_confidence=0.6
 )
+
 # ================= MEDIAPIPE POSE (SAFE) =================
 mp_pose = mp.solutions.pose
 _pose = mp_pose.Pose(
@@ -34,19 +35,21 @@ pose_lock = threading.Lock()  # 🔒 REQUIRED on Windows
 # ================= BUFFERS =================
 emotion_buffer = deque(maxlen=10)
 
-# ================= CONSTANTS =================
-DISTRACTION_TIME = 10.0
-RECOVERY_TOLERANCE = 1.0
-SIREN_INTERVAL = 1.0
-NO_FACE_TIME = 10.0   # 🔔 siren if no person for 10 sec
-OFFSCREEN_DELAY = 10.0
-
 # ================= TIMERS =================
+
 lookaway_start = None
 object_start = None
 last_siren = 0
 no_face_start = None
 no_person_start = None
+
+# ================= CONSTANTS =================
+
+DISTRACTION_TIME = 10.0
+RECOVERY_TOLERANCE = 1.0
+SIREN_INTERVAL = 1.0
+NO_FACE_TIME = 10.0
+OFFSCREEN_DELAY = 10.0
 
 # ================= AUDIO INIT =================
 pygame.mixer.init()
@@ -57,15 +60,15 @@ SIREN_PATH = os.path.join(
     "siren.mp3"
 )
 
-
 pygame.mixer.music.load(SIREN_PATH)
+
 # ================= SIREN CONTROL =================
 siren_lock = threading.Lock()
 
 def play_siren():
     with siren_lock:
         if not pygame.mixer.music.get_busy():
-            pygame.mixer.music.play(-1)  # loop
+            pygame.mixer.music.play(-1)
 
 def stop_siren():
     with siren_lock:
@@ -76,9 +79,9 @@ def stop_siren():
 LEFT_EYE_IDX = [33, 160, 158, 133, 153, 144]
 RIGHT_EYE_IDX = [362, 385, 387, 263, 373, 380]
 
-EYE_CLOSED_EAR = 0.18        # eyes closed threshold
-DOWN_LOOK_TOLERANCE = 0.035  # keyboard look allowed
-DOWN_LOOK_DISTRACTION = 0.07 # real down distraction
+EYE_CLOSED_EAR = 0.18
+DOWN_LOOK_TOLERANCE = 0.035
+DOWN_LOOK_DISTRACTION = 0.07
 
 def eye_aspect_ratio(landmarks, eye_idx):
     p = landmarks.landmark
@@ -96,6 +99,7 @@ def eye_aspect_ratio(landmarks, eye_idx):
     return (vertical_1 + vertical_2) / (2.0 * horizontal)
 
 # ================= HEAD / EYE DISTRACTION =================
+
 def head_or_eye_distracted(landmarks):
     # ================= EYE CLOSED =================
     left_ear = eye_aspect_ratio(landmarks, LEFT_EYE_IDX)
@@ -313,8 +317,7 @@ def process_frame(frame, mode):
 
     distracted_eye = False
     distracted_object = False
-
-
+    
     # =====================================================
     # 🟢 ONSCREEN MODE
     # =====================================================
@@ -339,7 +342,6 @@ def process_frame(frame, mode):
         else:
             # 👤 PERSON PRESENT (FACE MAY OR MAY NOT BE VISIBLE)
             no_face_start = None
-            stop_siren()
 
             # ⚠️ If face not found → treat as distraction
             if not landmarks:
@@ -368,6 +370,16 @@ def process_frame(frame, mode):
                 else:
                     object_start = None
 
+            # ---------- STATUS (STRUCTURAL FIX) ----------
+            if lookaway_start and now - lookaway_start >= DISTRACTION_TIME:
+                status = "LOOKING AWAY"
+                color = (0, 0, 255)
+
+            if object_start and now - object_start >= DISTRACTION_TIME:
+                status = "OBJECT DISTRACTION"
+                color = (0, 0, 255)
+
+
             # ---------- FACE / EMOTION DRAW (UNCHANGED) ----------
             if landmarks:
                 xs = [int(lm.x * w) for lm in landmarks.landmark]
@@ -380,14 +392,6 @@ def process_frame(frame, mode):
                     emotion_buffer.append(detect_emotion(face_crop))
 
                 emotion = Counter(emotion_buffer).most_common(1)[0][0]
-
-                if lookaway_start and now - lookaway_start >= DISTRACTION_TIME:
-                    status = "LOOKING AWAY"
-                    color = (0, 0, 255)
-
-                elif object_start and now - object_start >= DISTRACTION_TIME:
-                    status = "OBJECT DISTRACTION"
-                    color = (0, 0, 255)
 
                 cv2.rectangle(frame, (x1, y1), (x2, y2), color, 2)
 
@@ -403,6 +407,9 @@ def process_frame(frame, mode):
                         (30, 150), cv2.FONT_HERSHEY_SIMPLEX,
                         0.6, (255, 255, 0), 2)
 
+            # 🔔 STRUCTURAL MOVE (NOT REMOVED)
+            if status == "FOCUSED":
+                stop_siren()
     # =====================================================
     # 🟡 OFFSCREEN MODE
     # =====================================================

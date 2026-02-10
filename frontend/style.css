@@ -1,16 +1,680 @@
+/* ================= BASE ================= */
 body {
-    font-family: Arial;
-    text-align: center;
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #020617;
+  color: #e5e7eb;
 }
 
-button {
-    margin: 6px;
-    padding: 10px 14px;
+.hidden {
+  display: none;
 }
 
-img {
-    margin-top: 15px;
-    width: 640px;
-    border: 3px solid #0ea5e9;
-    border-radius: 8px;
+/* ================= APP LAYOUT ================= */
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.dashboard-grid {
+  display: flex;
+  gap: 30px;
+}
+
+.dash-card {
+  width: 280px;
+  padding: 20px;
+  background: #0f172a;
+  border-radius: 14px;
+  text-align: center;
+}
+
+/* ================= PANELS ================= */
+
+.left-panel {
+  width: 35%;
+  padding: 24px;
+  border-right: 1px solid #1e293b;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.right-panel {
+  width: 65%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================= UI ELEMENTS ================= */
+
+.card {
+  background: #0f172a;
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+.status {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.primary {
+  background: #0ea5e9;
+  color: white;
+}
+
+/* ✅ CORRECT DISABLED INDICATION */
+.btn:disabled {
+  background: #334155;
+  cursor: not-allowed;
+ opacity: 0.5;
+}
+.btn.blocked {
+  cursor: not-allowed !important;
+  opacity: 0.45;
+}
+
+.stop {
+  background: #dc2626;
+  color: white;
+}
+/* 🔒 BLOCKED AREA — SHOW NOT ALLOWED CURSOR */
+.blocked-area * {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.secondary {
+  background: #334155;
+  color: white;
+}
+
+/* ================= CAMERA ================= */
+
+.camera {
+  width: 720px;
+  border-radius: 16px;
+  border: 3px solid #0ea5e9;
+}
+/* ================= TASK SUCCESS CARD ================= */
+
+.task-success-card {
+  width: 520px;
+  margin-top: 16px;
+  padding: 18px;
+  background: #020617;
+  border: 2px solid #22c55e;
+  border-radius: 16px;
+  text-align: center;
+  animation: fadeUp 0.4s ease;
+}
+
+.task-success-card h4 {
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.task-success-card h2 {
+  color: #22c55e;
+  margin-bottom: 8px;
+}
+
+.task-success-card p {
+  font-size: 14px;
+  color: #e5e7eb;
+}
+
+.task-success-card .keepup {
+  margin-top: 6px;
+  color: #a7f3d0;
+}
+
+/* ================= DASHBOARD EXTRAS ================= */
+
+.dash-value {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 12px 0;
+  color: #38bdf8;
+}
+
+.dash-desc {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.dash-card {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dash-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(14,165,233,0.25);
+}
+/* ================= STREAK CALENDAR (FINAL FIX) ================= */
+
+.calendar-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+  min-height: 300px;
+}
+
+.calendar-day {
+  background: #0f172a;
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+  font-weight: bold;
+  color: #e5e7eb;
+}
+
+.calendar-day span {
+  display: block;
+  margin-top: 6px;
+}
+
+.streak-day {
+  background: #7c2d12;
+  box-shadow: 0 0 12px rgba(255, 140, 0, 0.6);
+}
+.calendar-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 10px;
+}
+
+.calendar-nav {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+.calendar-header.single-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.calendar-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.nav-btn {
+  min-width: 48px;
+}
+
+.calendar-header h3 {
+  margin: 0;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* ===== STREAK PAGE LAYOUT ===== */
+.streak-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+/* ===== RIGHT PANEL ===== */
+.right-panel {
+  background: transparent;
+}
+
+.session-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin: 2px 0;
+}
+
+.session-row .focus {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.session-row .credit {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+/* ===== HISTORY MAIN CARD ===== */
+.history-card {
+  background: #0f172a;
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 12px;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.streak-page {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 32px;
+  padding: 40px;
+  align-items: start;
+}
+
+/* LEFT SIDE */
+.streak-left {
+  background: #020617;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 0 0 1px #1e293b;
+}
+
+/* RIGHT SIDE */
+.streak-right {
+  display: flex;
+  justify-content: center;
+}
+
+/* MAIN HISTORY PANEL */
+.history-wrapper {
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(180deg, #020617, #020617);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 0 0 1px #1e293b;
+}
+
+/* HISTORY LIST */
+.history-list {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 560px;
+  overflow-y: auto;
+}
+
+/* SESSION CARD (REFINED) */
+.session-card {
+  background: #020617;
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1px solid #1e293b;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.session-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.15);
+}
+
+/* DATE ROW */
+.session-date {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 8px;
+}
+
+
+.session-row .warn {
+  color: #f97316;
+  font-weight: 600;
+}
+
+/* STREAK BADGE */
+.streak-badge {
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  color: #020617;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .streak-page {
+    grid-template-columns: 1fr;
+  }
+
+  .history-wrapper {
+    max-width: 100%;
+  }
+}
+/* ======================================================
+   FINAL 2-PARTITION + SUB-PARTITION LAYOUT
+   ====================================================== */
+
+.streak-layout {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 40px;
+    height: 100vh;
+    padding: 32px 48px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* LEFT */
+.left-panel {
+    overflow: hidden;
+}
+
+/* RIGHT MAIN */
+.right-main {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 20px;
+    height: 100%;
+    overflow: hidden;
+}
+/* optional: smooth scrollbar */
+.right-cards::-webkit-scrollbar {
+    width: 6px;
+}
+
+.right-cards::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.25);
+    border-radius: 10px;
+}
+/* RIGHT-LEFT : CARDS */
+.right-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+/* CARDS */
+.stat-card {
+    background: linear-gradient(180deg, #0b1220, #020617);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+.stat-card h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #38bdf8;
+}
+
+/* RIGHT-RIGHT : HISTORY */
+.right-history {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.history-card {
+    flex: 1;
+    overflow: hidden;
+}
+
+.history-list {
+    height: 100%;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+/* SCROLLBAR */
+.history-list::-webkit-scrollbar {
+    width: 6px;
+}
+.history-list::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.25);
+    border-radius: 10px;
+}
+/* ======================================================
+   FIX ONLY LEFT CALENDAR PANEL
+   ====================================================== */
+
+/* lock left panel width */
+.left-panel {
+    width: 420px;
+    max-width: 420px;
+    padding-right: 0;
+    box-sizing: border-box;
+}
+/* ================= RIGHT MAIN (FLEX, NOT GRID) ================= */
+.right-main {
+    display: flex;
+    height: 100%;
+    gap: 20px;
+    overflow: hidden;
+}
+/* LEFT SIDE OF RIGHT PANEL = CARDS */
+.right-cards {
+    width: 360px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;   /* 🔥 SCROLL */
+    height: 100%;
+    padding-right: 6px;
+}
+
+/* RIGHT SIDE OF RIGHT PANEL = HISTORY */
+.right-history {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.streak-layout {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* make calendar card compact */
+.left-panel .card {
+    width: 100%;
+    max-width: 360px;      /* 🔥 key fix */
+    margin: 0 auto;        /* center inside left panel */
+}
+
+/* calendar grid must not overflow */
+.calendar-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* tighten calendar grid */
+.calendar-grid {
+    width: 100%;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+/* month header alignment */
+.calendar-header {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto 12px;
+}
+
+/* prevent any bleed */
+.left-panel * {
+    box-sizing: border-box;
+}
+/* ======================================================
+   FORCE SCROLL IN GRID (CRITICAL FIX)
+   ====================================================== */
+
+/* grid container */
+.streak-layout {
+    height: 100vh;
+}
+
+
+
+/* MIDDLE CARD COLUMN */
+.right-cards {
+    min-height: 0;        /* 🔥 REQUIRED FOR GRID */
+    height: 100%;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+/* OPTIONAL: scrollbar styling */
+.right-cards::-webkit-scrollbar {
+    width: 6px;
+}
+.right-cards::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+}
+/* ======================================================
+   FINAL FIX: LOCK GRID ROW HEIGHT (REQUIRED)
+   ====================================================== */
+
+
+
+/* BOTH grid children must be allowed to shrink */
+.right-cards,
+.right-history {
+    min-height: 0;
+}
+
+/* cards column must be height constrained */
+.right-cards {
+    max-height: 100%;
+    overflow-y: auto;
+}
+.streak-layout {
+    grid-template-rows: 1fr; /* 🔥 THIS IS THE ROOT FIX */
+}
+/* TOP GRID */
+.streak-layout {
+    height: 100vh;
+    grid-template-rows: 1fr;
+}
+
+
+/* SCROLL TARGET */
+.right-cards {
+    min-height: 0;
+    overflow-y: auto;
+}
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  border-radius: 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.10),
+    rgba(255, 255, 255, 0.04)
+  );
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  margin-bottom: 24px;
+}
+
+/* user info */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.user-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #86efac, #22c55e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 20px;
+  color: #052e16;
+}
+
+.user-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+.user-role {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* logout */
+.logout-btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e5e7eb;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: #ef4444;
+  color: #fecaca;
 }

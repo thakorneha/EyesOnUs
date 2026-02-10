@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Forgot Password – EyesOnUs</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<div class="auth-wrapper">
+  <div class="brand">EyesOnUS</div>
+  <div class="subtitle">Reset your password</div>
+
+  <div class="auth-card">
+    <h2>Forgot Password</h2>
+
+    <input id="email" type="email" placeholder="Registered Email ID">
+    <input id="password" type="password" placeholder="New Password">
+
+    <div class="actions">
+      <button class="btn-primary" onclick="resetPassword()">Reset Password</button>
+      <a href="login.html" class="btn-secondary">Back to Login</a>
+    </div>
+
+    <p id="msg"></p>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+</body>
+</html>

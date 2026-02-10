@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login – EyesOnUs</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<div class="auth-wrapper">
+  <div class="brand">EyesOnUS</div>
+  <div class="subtitle">Sign in to your account</div>
+
+  <div class="auth-card">
+    <h2>Log in</h2>
+
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password">
+
+    <div class="actions">
+      <button class="btn-primary" onclick="login()">Sign in</button>
+      <a href="signup.html" class="btn-secondary">Create account</a>
+    </div>
+
+    <p class="note">
+      <a href="forgot.html">Forgot password?</a>
+    </p>
+
+    <p id="msg"></p>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+</body>
+</html>

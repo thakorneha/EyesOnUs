@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Monitor</title>
+  <link rel="stylesheet" href="style.css">
+    <script src="auth/auth.js"></script>
+  <script>
+    requireAuth();
+  </script>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- LEFT PANEL -->
+  <div class="panel left-panel">
+
+    <h2>🛡️ Monitoring</h2>
+
+    <div class="card">
+      <button
+        id="offscreenBtn"
+        class="btn primary"
+        onclick="startOffScreen()">
+        Off-Screen Detection
+      </button>
+
+      <p class="status info">
+        👉 Monitors if the user is not detected or present.
+      </p>
+
+      <p class="status info">
+        🚫 Disabled while Security Detection is active.
+      </p>
+
+      <button
+        id="securityBtn"
+        class="btn primary"
+        onclick="startSecurity()">
+        Security Detection
+      </button>
+
+      <p class="status info">
+        👉 Strict monitoring mode with alerts enabled.
+      </p>
+
+      <p class="status info">
+        ℹ️ Other monitoring options are locked while this mode is running.
+      </p>
+
+      <p id="status" class="status info">
+        Select a monitoring mode
+      </p>
+    </div>
+
+    <p class="status info">
+      ⏹️ Click <b>STOP</b> to stop monitoring and switch modes.
+    </p>
+
+    <button class="btn secondary" onclick="location.href='index.html'">
+      ← Back to Dashboard
+    </button>
+
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="panel right-panel">
+    <img id="camera" class="camera hidden">
+    <button
+      id="stopBtn"
+      class="btn stop hidden"
+      onclick="stopDetection()">
+      STOP
+    </button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

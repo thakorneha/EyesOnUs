@@ -1,50 +1,74 @@
 import cv2
-from backend.live_emotion_test import process_frame as onscreen_process
-from backend.live_emotion_test import stop_siren as stop_siren
+import time
+import requests
+from backend.live_emotion_test import process_frame
 
-cap = None
-MODE = {"current": "onscreen"}
+camera = None
+current_mode = None
+camera_running = False
+
+# ===============================
+# FOCUS API CONFIG
+# ===============================
+FOCUS_API = "http://127.0.0.1:8000/api/session/focus"
+FOCUS_PING_INTERVAL = 1.5  # seconds
+last_focus_ping = 0
+
 
 def set_mode(mode):
-    MODE["current"] = mode
-    print("🔥 ACTIVE MODE =", mode)
+    global current_mode
+    current_mode = mode
+
 
 def stop_camera():
-    global cap
-    stop_siren()
-    stop_siren()
+    global camera_running, camera
+    camera_running = False
+    if camera:
+        camera.release()
+        camera = None
 
-    if cap:
-        cap.release()
-        cap = None
 
 def generate_frames():
-    global cap
+    global camera, camera_running, last_focus_ping
 
-    if cap is None:
-        cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+    if camera is None:
+        camera = cv2.VideoCapture(0)
 
-    while True:
-        success, frame = cap.read()
+    camera_running = True
+
+    while camera_running:
+        success, frame = camera.read()
         if not success:
             break
 
-        mode = MODE["current"]
+        # 🔥 AI PROCESSING
+        frame, status = process_frame(frame, current_mode)
 
-        # 🚫 STRICT MODE ISOLATION
-        if mode == "onscreen":
-            frame, _ = onscreen_process(frame, "onscreen")
+        # ===============================
+        # 🔥 SEND FOCUS STATE (STEP 4)
+        # ===============================
+        now = time.time()
+        if now - last_focus_ping >= FOCUS_PING_INTERVAL:
+            is_focused = (status == "FOCUSED")
+            try:
+                requests.post(
+                    "http://127.0.0.1:8000/api/session/focus",
+                    json={"focused": is_focused},
+                    timeout=0.3
+                )
+            except:
+                pass
+            last_focus_ping = now
 
-        elif mode == "offscreen":
-            frame, _ = onscreen_process(frame, "offscreen")
-
-        elif mode == "security":
-            frame, _ = onscreen_process(frame, "security")
-
+        # ===============================
+        # STREAM FRAME
+        # ===============================
         ret, buffer = cv2.imencode(".jpg", frame)
+        frame_bytes = buffer.tobytes()
+
         yield (
             b"--frame\r\n"
-            b"Content-Type: image/jpeg\r\n\r\n"
-            + buffer.tobytes()
-            + b"\r\n"
+            b"Content-Type: image/jpeg\r\n\r\n" + frame_bytes + b"\r\n"
         )
+
+    stop_camera()
